@@ -39,10 +39,10 @@
 
 ### 1. 前置：启动真实后端（依赖虚拟机上的 PostgreSQL / Milvus）
 
-确认虚拟机（默认 `192.168.150.101`）已开机，`5432`（PostgreSQL）与 `19530`（Milvus）可达。
+确认 PostgreSQL（地址见 `.env` 的 `REAL_DB_HOST`）已开机且 `5432`（PostgreSQL）与 `19530`（Milvus）可达。
 
 ```bat
-cd /d E:\Show-demo\super-dad-ai\backend
+cd /d <super-dad-ai 仓库>\backend
 set PYTHONPATH=.
 .venv\Scripts\python.exe run.py 8001
 ```
@@ -57,7 +57,7 @@ set PYTHONPATH=.
 2. 检查监控台 `127.0.0.1:8787`：未运行则自动启动（首次会补 `npm install` / `npm run build`）；
 3. 自动打开浏览器 `http://127.0.0.1:8787`；当前窗口保留监控台日志，Ctrl+C 停止监控台。
 
-> 默认监听 `0.0.0.0`，启动日志会列出所有网卡地址。**局域网内其他设备直接访问 `http://<本机局域网IP>:8787` 即可**（例如 `http://192.168.14.45:8787`）；前端接口与真实代理全部是同源相对路径 `/api`、`/real`，无需额外配置。若其他设备打不开，请在 Windows 防火墙放行入站 TCP 8787（或允许 `node.exe`），并确认对方与本机在同一网段；只想本机访问时加 `--host=127.0.0.1`。
+> 默认监听 `0.0.0.0`，启动日志会列出所有网卡地址。**局域网内其他设备直接访问 `http://<本机局域网IP>:8787` 即可**；前端接口与真实代理全部是同源相对路径 `/api`、`/real`，无需额外配置。若其他设备打不开，请在 Windows 防火墙放行入站 TCP 8787（或允许 `node.exe`），并确认对方与本机在同一网段；只想本机访问时加 `--host=127.0.0.1`。
 
 ```bat
 start-demo.bat                 :: 一键启动（后端 + 监控台 + 浏览器）
@@ -66,9 +66,9 @@ start-demo.bat --port=8788 --backend-port=8002   :: 换端口
 stop-demo.bat                  :: 一键停止 8787 与 8001 的监听进程
 ```
 
-脚本内部实现为 `scripts/start-demo.mjs` / `scripts/stop-demo.mjs`（也可以 `npm run demo` / `npm run stop`）。若真实后端不在默认路径 `E:\Show-demo\super-dad-ai\backend`，启动前设置环境变量 `BACKEND_DIR`。
+脚本内部实现为 `scripts/start-demo.mjs` / `scripts/stop-demo.mjs`（也可以 `npm run demo` / `npm run stop`）。若真实后端不在默认路径 `..\super-dad-ai\backend`，在 `.env` 中设置 `BACKEND_DIR`（或启动前设置同名环境变量）。
 
-> 真实后端目录下的 `E:\Show-demo\super-dad-ai\start.bat` 也已调整为优先委托给本脚本：双击它同样会拉起后端（8001）+ 监控台（8787）+ 浏览器；若 Node.js 或监控台目录不存在，则自动回退为只启动后端。可用环境变量 `SUPER_DAD_CONSOLE` 覆盖监控台路径。
+> 真实后端仓库根目录的 `start.bat` 也已调整为优先委托给本脚本：双击它同样会拉起后端（8001）+ 监控台（8787）+ 浏览器；若 Node.js 或监控台目录不存在，则自动回退为只启动后端。默认按同级目录 `..\super-dad-ai-console` 查找监控台，可用环境变量 `SUPER_DAD_CONSOLE` 覆盖（或在本机 `start.local.bat` 中设置，该文件已被 git 忽略）。
 
 ### 3. 手动启动（可选）
 

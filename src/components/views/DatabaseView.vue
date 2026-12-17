@@ -130,7 +130,7 @@ async function reindex() {
         <div class="card-head">
           <div>
             <div class="card-title flex items-center gap-1.5"><Database class="h-3.5 w-3.5 text-blue-600" />PostgreSQL 数据表实时行数</div>
-            <div class="card-sub mt-0.5">监控台直接查询 {{ data?.dbHost || '192.168.150.101:5432' }} / {{ data?.dbName || 'superdad' }}，非缓存快照</div>
+            <div class="card-sub mt-0.5">监控台直接查询 {{ data?.dbHost || '—' }} / {{ data?.dbName || 'superdad' }}，非缓存快照</div>
           </div>
           <button
             class="inline-flex h-7 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-[10.5px] font-medium text-slate-600 transition hover:border-blue-300 hover:text-blue-700"

@@ -175,7 +175,7 @@ async function ensureBackend() {
   process.stdout.write('               \r')
   if (!ready) {
     log('      [错误] 90 秒内后端未就绪，请查看弹出的后端窗口日志')
-    log('             若虚拟机未开机，请先启动虚拟机（PostgreSQL 192.168.150.101:5432 / Milvus 19530）')
+    log('             若虚拟机未开机，请先启动虚拟机（PostgreSQL 5432 / Milvus 19530，地址见 .env 的 REAL_DB_HOST）')
     return false
   }
   await printBackendHealth()
@@ -270,7 +270,7 @@ async function main() {
   const lan = HOST === '0.0.0.0' || HOST === '::' ? lanUrls(PORT) : []
   if (lan.length) log(`  局域网访问 ${lan.join('  ')}   （同一局域网的其他电脑/手机可直接打开）`)
   log(`  真实后端   ${BACKEND_URL}   （独立窗口，可单独关闭）`)
-  log(`  真实数据库 ${process.env.REAL_DB_HOST || '192.168.150.101'}:${process.env.REAL_DB_PORT || '5432'}/${process.env.REAL_DB_NAME || 'superdad'}`)
+  log(`  真实数据库 ${process.env.REAL_DB_HOST || '127.0.0.1'}:${process.env.REAL_DB_PORT || '5432'}/${process.env.REAL_DB_NAME || 'superdad'}`)
   log('  停止监控台 在本窗口按 Ctrl+C')
   log('  全部停止   运行 stop-demo.bat（停止 8787 与 8001）')
   log('')

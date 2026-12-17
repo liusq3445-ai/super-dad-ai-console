@@ -73,7 +73,7 @@ function retryInit() {
         </div>
         <div class="mt-3 text-[15px] font-semibold text-slate-900">无法读取真实数据库</div>
         <p class="mt-1.5 text-[12px] leading-relaxed text-slate-500">
-          请确认虚拟机上的 PostgreSQL（<span class="mono text-slate-600">192.168.150.101:5432/superdad</span>）可达，
+          请确认 PostgreSQL（在 <span class="mono text-slate-600">.env</span> 的 <span class="mono text-slate-600">REAL_DB_HOST:REAL_DB_PORT/REAL_DB_NAME</span> 中配置）可达，
           并确认监控台服务已启动（<span class="mono text-slate-600">node server/index.mjs</span>）。
         </p>
         <p class="mono mt-2 rounded-lg bg-slate-50 px-2 py-1.5 text-[11px] text-rose-500">{{ store.error }}</p>
