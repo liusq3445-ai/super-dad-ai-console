@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  background: #f4f6f9;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d4d9e2 transparent;
+}
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d9e2;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ---------- shadcn 风格基础卡片 ---------- */
+.card {
+  background: #fff;
+  border: 1px solid rgb(226 232 240 / 0.85);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.025);
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 16px 8px;
+}
+.card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  letter-spacing: -0.01em;
+}
+.card-sub {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* ---------- 动画 ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes bubblePop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes typingDot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  40% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 currentColor;
+  }
+  60% {
+    opacity: 0.75;
+    box-shadow: 0 0 0 4px transparent;
+  }
+}
+@keyframes shimmerBar {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(310%);
+  }
+}
+@keyframes rowFlash {
+  0% {
+    background-color: #eff6ff;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.anim-fade-up {
+  animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-pop {
+  animation: bubblePop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-fade {
+  animation: fadeIn 0.25s ease both;
+}
+.anim-slide-down {
+  animation: slideDown 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.typing-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #94a3b8;
+  animation: typingDot 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.live-dot {
+  animation: dotPulse 1.8s infinite ease-in-out;
+}
+.bar-shimmer {
+  animation: shimmerBar 1.15s infinite linear;
+}
+.row-flash {
+  animation: rowFlash 1.9s ease-out both;
+}
+
+/* ---------- 过渡 ---------- */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.18s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+}
+
+/* ---------- 手机模拟器外壳 ---------- */
+.phone-shell {
+  position: relative;
+  width: 300px;
+  height: min(652px, calc(100vh - 152px));
+  min-height: 440px;
+  border-radius: 44px;
+  padding: 8px;
+  background: linear-gradient(160deg, #1e293b, #0b1120 58%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 34px 60px -20px rgba(2, 6, 23, 0.78),
+    0 0 100px -36px rgba(59, 130, 246, 0.6);
+  flex: 0 0 auto;
+}
+@media (min-width: 1460px) {
+  .phone-shell {
+    width: 312px;
+    height: min(676px, calc(100vh - 150px));
+  }
+}
+.phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 36px;
+  overflow: hidden;
+  background: #f5f6f9;
+  display: flex;
+  flex-direction: column;
+  color: #0f172a;
+}
+.phone-screen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 170px;
+  background: linear-gradient(180deg, #eaf2ff 0%, rgba(234, 242, 255, 0) 100%);
+  pointer-events: none;
+}
+
+/* 行内滚动条在深色面板中更淡 */
+.dark-scroll {
+  scrollbar-color: #334155 transparent;
+}
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+/* 数字等宽 */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}

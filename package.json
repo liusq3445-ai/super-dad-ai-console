@@ -1,0 +1,32 @@
+{
+  "name": "super-dad-ai-console",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "超级奶爸AI · 企业级运营监控台（Vue 3 + Vite + Tailwind CSS + shadcn 风格）",
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"node server/index.mjs\" \"vite\"",
+    "dev:api": "node server/index.mjs",
+    "dev:web": "vite",
+    "build": "vite build",
+    "start": "npm run build && node server/index.mjs",
+    "serve": "node server/index.mjs",
+    "demo": "node scripts/start-demo.mjs",
+    "stop": "node scripts/stop-demo.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "express": "^5.3.0",
+    "lucide-vue-next": "^1.0.0",
+    "pg": "^8.23.1",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "concurrently": "^10.1.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.3"
+  }
+}
